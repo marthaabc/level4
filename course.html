@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .add-course {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .add-course input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .add-course button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        .add-course button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h1>My Courses</h1>
+
+<div class="add-course">
+    <input type="text" id="title" placeholder="Course Title">
+    <input type="text" id="instructor" placeholder="Instructor">
+    <input type="text" id="duration" placeholder="Duration (e.g., 4 weeks)">
+    <button onclick="addCourse()">Add Course</button>
+</div>
+
+<table id="courseTable">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Instructor</th>
+            <th>Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Courses will appear here -->
+    </tbody>
+</table>
+
+<script>
+    const courses = [
+        {title: "HTML & CSS Basics", instructor: "Jean Nepomuscene", duration: "4 weeks"},
+        {title: "JavaScript Fundamentals", instructor: "Alice Uwimana", duration: "6 weeks"},
+        {title: "Python for Beginners", instructor: "Emmanuel Kamanzi", duration: "5 weeks"}
+    ];
+
+    const tableBody = document.querySelector("#courseTable tbody");
+
+    function displayCourses() {
+        tableBody.innerHTML = "";
+        courses.forEach(course => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${course.title}</td>
+                <td>${course.instructor}</td>
+                <td>${course.duration}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function addCourse() {
+        const title = document.getElementById("title").value.trim();
+        const instructor = document.getElementById("instructor").value.trim();
+        const duration = document.getElementById("duration").value.trim();
+
+        if(title && instructor && duration){
+            courses.push({title, instructor, duration});
+            displayCourses();
+            document.getElementById("title").value = "";
+            document.getElementById("instructor").value = "";
+            document.getElementById("duration").value = "";
+        } else {
+            alert("Please fill all fields!");
+        }
+    }
+
+    // Initial display
+    displayCourses();
+</script>
+
+</body>
+</html>
